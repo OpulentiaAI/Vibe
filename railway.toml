@@ -1,0 +1,15 @@
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "/entrypoint.sh"
+restartPolicyMaxRetries = 5
+healthchecks = { readiness = "/health", liveness = "/health" }
+
+[deploy.environments.production]
+replicas = 1
+
+[[deploy.volumes]]
+mountPath = "/data"
+name = "data_volume"
